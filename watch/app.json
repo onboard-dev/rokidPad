@@ -1,0 +1,27 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1144239,
+    "appName": "RokidPad",
+    "appType": "app",
+    "version": { "code": 5, "name": "0.5.0" },
+    "icon": "icon.png",
+    "vender": "onboard-dev",
+    "description": "Remote control for Rokid Glasses"
+  },
+  "permissions": ["data:os.device.info", "device:os.ble"],
+  "runtime": {
+    "apiVersion": { "compatible": "3.0.0", "target": "3.0.0", "minVersion": "3.0" }
+  },
+  "targets": {
+    "default": {
+      "module": { "page": { "pages": ["page/index"] } },
+      "platforms": [{ "dw": 480, "st": "r" }]
+    }
+  },
+  "i18n": {
+    "ja-JP": { "appName": "RokidPad" },
+    "en-US": { "appName": "RokidPad" }
+  },
+  "defaultLanguage": "ja-JP"
+}

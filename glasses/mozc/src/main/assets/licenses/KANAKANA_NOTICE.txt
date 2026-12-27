@@ -1,0 +1,117 @@
+Komorebi IME
+Copyright 2026 ZenSky Project
+
+This product is a modified version of:
+  Zinna-IME
+  https://github.com/soichi11208/Zinna-IME
+  Copyright 2026 Zinna-IME contributors
+  Licensed under the Apache License, Version 2.0.
+
+ZenSky Project has changed the Android application/package identity, user
+interface, documentation, input behavior, and other implementation details.
+The modifications are maintained independently from the original project.
+Support contact for this edition: support@zslink.xyz
+
+The keyboard, toolbar, and settings include Material icon designs, adapted
+and modified as Android VectorDrawable XML:
+  Copyright 2024 The Android Open Source Project
+  Licensed under the Apache License, Version 2.0.
+
+This product bundles software from the Mozc project:
+  https://github.com/google/mozc
+  Copyright 2010-2021, Google Inc. All rights reserved.
+  Licensed under the BSD 3-Clause License.
+
+This product optionally runs shuntelligence Open v2 (trial), a kana-kanji conversion engine and
+model by shuntilettuce: https://github.com/shuntilettuce/Japanese-IME-for-HarmonyOS-next
+The engine source (C++17, MIT License) is built into the application; the model
+(shuntelligence-open-S9.bin) and the clean dictionary (kkc_lex_clean.bin, kkc_variants_clean.tsv)
+are downloaded only on user request from the project's GitHub release. The dictionary contains
+material derived from mozc (BSD-3-Clause), IPAdic (IPAdic license) and the Okinawa dictionary
+(public domain). Complete license texts: assets/legal/SHUNTELLIGENCE_LICENSE.txt.
+
+Bundled binaries built from Mozc sources:
+  lib/*/libmozc.so    - Mozc conversion engine
+  assets/mozc.data    - Mozc OSS dictionary and conversion data
+
+The dictionary data incorporates several corpora with their own terms; see
+third_party/mozc/src/data/dictionary_oss/README.txt upstream for the full list.
+
+Bundled supplementary dictionary:
+  google-ime-user-dictionary-ja-en  (mozc/src/main/assets/dictionaries/)
+  https://github.com/KEINOS/google-ime-user-dictionary-ja-en
+  Katakana loanword to English spelling, derived from the EDICT project.
+  Licensed under Creative Commons Attribution-ShareAlike 3.0:
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+  ZenSky Project's build process merges the upstream parts, rejects files and
+  rows that are not valid Mozc TSV, removes translation/definition entries,
+  normalizes English spellings, and sorts/deduplicates the remaining entries.
+  The resulting adapted dictionary remains licensed under CC BY-SA 3.0. The
+  attribution, source, license URL, and modification summary are also embedded
+  as comment lines in the distributed dictionary itself.
+
+  Komorebi IME remains Apache 2.0.
+
+Complete terms for Mozc, its OSS dictionary, Protocol Buffers, and the other
+runtime dependencies are shipped in assets/legal/ and can be read from the
+application's "Open source licenses" screen.
+
+Upstream updates reviewed against Zinna-IME commit
+81e04e6155d81d39f79864303b44ddb6e3682203 (2026-11-02).
+New upstream material is offered under Unlicense OR MIT-0; see UPSTREAM_LICENSE.
+Komorebi modifications and previously received Apache-2.0 material retain their
+existing license and notices. Third-party software and dictionary terms above
+remain applicable. The upstream license change does not relicense those works.
+
+Standalone kana conversion tables originate from google/mozc, BSD-3-Clause;
+see the bundled Mozc license.
+
+Unicode emoji-test.txt Copyright © 1991-2026 Unicode, Inc.; Unicode License v3.
+License: assets/legal/UNICODE_LICENSE.txt. https://www.unicode.org/license.txt
+
+Optional proofreading models: Qwen3.5 0.8B and Qwen3 1.7B by Qwen (Alibaba Cloud),
+and Gemma 4 E2B by Google DeepMind, all Apache License 2.0; GGUF quantizations by Unsloth.
+https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF    (Qwen3.5-0.8B-Q4_K_M.gguf)
+https://huggingface.co/unsloth/Qwen3-1.7B-GGUF      (Qwen3-1.7B-Q4_K_M.gguf)
+https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF  (gemma-4-E2B-it-Q4_K_M.gguf)
+Proofreading runtime uses llama.cpp (MIT), source revision 66afb885a8ddcc0511798aec9fb5a01017941018.
+
+Optional complete system dictionary datasets (separate explicit downloads):
+- NEologd: neologd/mecab-ipadic-neologd abc61e33d8be3d0ead202e6b1df064c72d5ccf11.
+  Apache-2.0 with the upstream COPYING and its source acknowledgements preserved.
+- SKK official dictionaries: skk-dev/dict 0a164e6b990c5eb5b59eb7d8789f08865dc2f644.
+  Independent datasets preserve their GPL-2.0, CC-BY-SA-3.0, Unicode,
+  public-domain and Pubdic+ conditions; these are not one blanket license.
+Detailed original headers, complete license texts and standard Mozc notices:
+app/src/main/assets/legal/system-dictionaries/.
+Full source inputs, conversion scripts and per-file processing reports accompany
+the v0.3.0-rc.33-dev GitHub Release. Dynamic SKK programs, unresolved
+inflections and inspection-only records are reported rather than silently used
+as nouns. See docs/extra-dictionaries/README.md.
+
+The APK also contains a small canonical noun spelling index derived from the
+three NEologd orthographic-variant seeds at abc61e33d8be3d0ead202e6b1df064c72d5ccf11
+(Apache-2.0). It recognizes canonical Mozc candidates, without replacing text or
+lemmatizing conjugated forms. Rebuild: scripts/extra_dictionary/gen_orthographic_corrections.py.
+Upstream COPYING and all acknowledgements: assets/legal/system-dictionaries/neologd-variants.txt.
+The pre-existing CC-BY-SA-3.0 katakana-English TSV is used as an exact-reading
+lookup; its original source notices and adapted data are preserved.
+
+Bundled proper-noun dictionary additions (2026-11-05): user-supplied JSONL,
+SHA-256 1bef2f82638be8e7e17af961319170e7bbbc23bcb623f97d740c816401f7746d.
+Integrated at the user's request into the pre-existing bundled proper-noun TSV,
+not a downloadable network dataset. Original data and cost fields are retained
+in data/dictionaries/proper-nouns-extra.jsonl; merge details are in that folder.
+The pre-existing base TSV's CC0 declaration applies to the original entries;
+no new CC0 declaration is made for the supplied additions.
+
+Bundled VTuber name additions (2026-11-12): names and readings curated from
+public official talent listings and related public sources, recorded per entry in
+data/dictionaries/vtuber-names.tsv. No profile descriptions or illustrations are
+included. The CC0 statement for the pre-existing base is not extended to these entries.
+
+Optional text input tools use Google ML Kit for Android:
+  https://developers.google.com/ml-kit/terms
+  On-device translation is powered by Google Translate:
+  https://cloud.google.com/translate

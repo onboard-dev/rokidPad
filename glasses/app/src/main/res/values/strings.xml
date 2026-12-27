@@ -1,0 +1,3 @@
+<resources>
+    <string name="starter">グラスの起動時に RokidPad を始め、時計で動かすポインタの表示とタップに使います。画面の内容は読みません。</string>
+</resources>
