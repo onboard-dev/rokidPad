@@ -1,7 +1,7 @@
 ﻿# RokidPad をグラスに入れ、必要な許可を与える。最初の1回と、入れ直したときに実行する。
 param([string]$Serial, [string]$Apk)
 $ErrorActionPreference = 'Stop'
-if (-not $Apk) { $Apk = Join-Path $PSScriptRoot 'app\build\outputs\apk\debug\app-debug.apk' }
+if (-not $Apk) { $Apk = Join-Path $PSScriptRoot 'app\build\outputs\apk\release\app-release.apk' }
 if (-not $Serial) {
     $glasses = @(adb devices -l | Select-String 'model:RG_glasses' | ForEach-Object { ($_ -split '\s+')[0] })
     if ($glasses.Count -ne 1) { throw "Rokid Glasses を1台だけ USB でつないでください（見つかった数: $($glasses.Count)）" }

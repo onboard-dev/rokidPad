@@ -47,12 +47,14 @@ GTR 4 のミニアプリ (watch/)  ── BLE ──>  グラスの常駐アプ�
 
 ## 入れ方
 
-**グラス**: USB でつなぎ、PowerShell で実行する（ビルドには Android SDK と JDK が要る）。
+**グラス**: [Releases](https://github.com/onboard-dev/rokidPad/releases) から APK と、このリポジトリ（Source code）を入手する。
+グラスを USB でつなぎ、PowerShell で実行する（`adb` が要る）。
 
 ```powershell
-cd glasses; .\gradlew.bat :app:assembleDebug; cd ..
-powershell -ExecutionPolicy Bypass -File glasses\setup.ps1   # できた APK を別に持っているなら -Apk で指定
+powershell -ExecutionPolicy Bypass -File glasses\setup.ps1 -Apk RokidPad-glasses-1.0.0.apk
 ```
+
+自分でビルドしたときは `-Apk` を省ける。署名の違う APK が入っていると更新できないので、先にアンインストールする。
 
 以後はグラスの電源を入れるだけで待ち受ける。設定で RokidPad を強制停止したときは、アプリ一覧の RokidPad を開くと戻る。
 
@@ -68,7 +70,7 @@ zeus bridge                 # 続けて connect、install と入力
 ## ビルドとテスト
 
 ```powershell
-cd glasses; .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
+cd glasses; .\gradlew.bat :app:assembleRelease :app:testDebugUnitTest
 node --test tests/watch.test.mjs   # リポジトリの直下で
 ```
 

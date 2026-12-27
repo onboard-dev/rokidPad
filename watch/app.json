@@ -4,7 +4,7 @@
     "appId": 1144239,
     "appName": "RokidPad",
     "appType": "app",
-    "version": { "code": 5, "name": "0.5.0" },
+    "version": { "code": 6, "name": "1.0.0" },
     "icon": "icon.png",
     "vender": "onboard-dev",
     "description": "Remote control for Rokid Glasses"
